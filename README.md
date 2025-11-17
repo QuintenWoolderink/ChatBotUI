@@ -11,3 +11,6 @@ Add the key to an .env file in the root of your project and put this in front of
 
 executing works best in the terminal do:
 dotnet run
+
+you can change the model you want to use in the code from file Form1.cs at line 41
+change gpt-5-nano with your desired model.
