@@ -38,7 +38,7 @@ namespace ChatbotAI
             }
 
             // Initialiseer OpenAI client
-            client = new ChatClient("gpt-5-nano", apiKey);
+            client = new ChatClient("gpt-5-mini", apiKey);
 
             // Eerste assistant bericht
             var firstMessage = "Hello! What do you want to do today?";
