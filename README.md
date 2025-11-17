@@ -4,7 +4,7 @@ Give it a name/project.
 Copy the key somewhere safe.
 
 install these packages via NuGet Package Manager:
-```
+```console
 dotnet add package dotenv.net
 dotnet add package OpenAI
 ```
