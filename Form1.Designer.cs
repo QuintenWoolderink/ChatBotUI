@@ -37,12 +37,13 @@
             // 
             // richTextBoxChat
             // 
-            richTextBoxChat.Dock = DockStyle.Top;
+            richTextBoxChat.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             richTextBoxChat.Location = new Point(0, 0);
+            richTextBoxChat.Margin = new Padding(5, 6, 5, 6);
             richTextBoxChat.Name = "richTextBoxChat";
             richTextBoxChat.ReadOnly = true;
             richTextBoxChat.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBoxChat.Size = new Size(800, 396);
+            richTextBoxChat.Size = new Size(1371, 720);
             richTextBoxChat.TabIndex = 0;
             richTextBoxChat.Text = "";
             // 
@@ -51,17 +52,19 @@
             panelInput.Controls.Add(buttonSend);
             panelInput.Controls.Add(textBoxInput);
             panelInput.Dock = DockStyle.Bottom;
-            panelInput.Location = new Point(0, 400);
+            panelInput.Location = new Point(0, 732);
+            panelInput.Margin = new Padding(5, 6, 5, 6);
             panelInput.Name = "panelInput";
-            panelInput.Size = new Size(800, 50);
+            panelInput.Size = new Size(1371, 168);
             panelInput.TabIndex = 1;
             // 
             // buttonSend
             // 
-            buttonSend.Dock = DockStyle.Right;
-            buttonSend.Location = new Point(725, 0);
+            buttonSend.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonSend.Location = new Point(1242, 0);
+            buttonSend.Margin = new Padding(5, 6, 5, 6);
             buttonSend.Name = "buttonSend";
-            buttonSend.Size = new Size(75, 50);
+            buttonSend.Size = new Size(129, 168);
             buttonSend.TabIndex = 1;
             buttonSend.Text = "Send";
             buttonSend.UseVisualStyleBackColor = true;
@@ -69,22 +72,27 @@
             // 
             // textBoxInput
             // 
-            textBoxInput.Dock = DockStyle.Left;
+            textBoxInput.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBoxInput.Location = new Point(0, 0);
+            textBoxInput.Margin = new Padding(5, 6, 5, 6);
+            textBoxInput.Multiline = true;
             textBoxInput.Name = "textBoxInput";
-            textBoxInput.Size = new Size(719, 23);
+            textBoxInput.ScrollBars = ScrollBars.Both;
+            textBoxInput.Size = new Size(1230, 168);
             textBoxInput.TabIndex = 0;
             textBoxInput.KeyDown += textBoxInput_KeyDown_1;
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1371, 900);
             Controls.Add(panelInput);
             Controls.Add(richTextBoxChat);
+            Margin = new Padding(5, 6, 5, 6);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             panelInput.ResumeLayout(false);
             panelInput.PerformLayout();
             ResumeLayout(false);

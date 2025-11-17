@@ -16,20 +16,26 @@ namespace ChatbotAI
         {
             InitializeComponent();
 
-            // Laad .env bestand (automatisch of met pad)
-            // DotEnv zoekt standaard in de map van de executable (bin/Debug/net7.0-windows)
+            if (!DesignMode)
+            {
+                InitializeOpenAI();
+            }
+        }
+
+        private void InitializeOpenAI()
+        {
+            // Laad .env bestand
             DotEnv.Load();
-            // Of specifiek pad: DotEnv.Load(path: @"C:\pad\naar\.env");
 
             // Haal API key op
             var apiKey = Environment.GetEnvironmentVariable("OpenAI_API_Key");
 
-            // Fallback: VS Debug env
             if (string.IsNullOrEmpty(apiKey))
-                apiKey = Environment.GetEnvironmentVariable("OpenAI_API_Key", EnvironmentVariableTarget.Process);
-
-            if (string.IsNullOrEmpty(apiKey))
-                throw new InvalidOperationException("Missing OpenAI_API_Key in environment variables.");
+            {
+                // Geen exception meer, alleen een waarschuwing
+                MessageBox.Show("Warning: Missing OpenAI_API_Key. ChatGPT client will not work.");
+                return;
+            }
 
             // Initialiseer OpenAI client
             client = new ChatClient("gpt-5-nano", apiKey);
@@ -88,9 +94,23 @@ namespace ChatbotAI
         {
             if (e.KeyCode == Keys.Enter)
             {
-                e.SuppressKeyPress = true;
-                await SendMessageAsync();
+                if (e.Shift)
+                {
+                    int selectionStart = textBoxInput.SelectionStart;
+                    textBoxInput.Text = textBoxInput.Text.Insert(selectionStart, Environment.NewLine);
+                    textBoxInput.SelectionStart = selectionStart + Environment.NewLine.Length;
+                }
+                else
+                {
+                    e.SuppressKeyPress = true;
+                    await SendMessageAsync();
+                }
             }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
